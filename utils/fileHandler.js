@@ -25,5 +25,22 @@ async function saveToJsonFile(data, fileName = 'analysis.json') {
         console.error('Error saving analysis to file:', error);
     }
 }
+async function getAllSavedJson() {
+    try {
+        if (!fs.existsSync(filePath)) {
+            console.log("analysis.json not found — returning empty array");
+            return [];
+        }
 
-module.exports = { saveToJsonFile };
+        const fileContent = fs.readFileSync(filePath, 'utf8');
+        return JSON.parse(fileContent); // returns the array
+    } catch (error) {
+        console.error("Error reading analysis.json:", error);
+        return [];
+    }
+}
+
+module.exports = { 
+    saveToJsonFile,
+    getAllSavedJson
+};

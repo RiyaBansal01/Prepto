@@ -11,5 +11,83 @@
     },
     "totalScore": 4,
     "followUpQuestion": "Can you explain one of the access modifiers you mentioned and provide a simple example of how it's used?"
+  },
+  {
+    "analysis": "The candidate identifies some common data structures but lacks depth in their explanation. The mention of \"fingers\" is unclear in this context and may indicate confusion or a misunderstanding of standard DSA terminology. The explanation of their use is vague. The answer is short and lacks details about the importance or specific applications of these concepts.",
+    "recommendation": "Encourage the candidate to provide more context around how and why these data structures and algorithms are important. A better explanation should describe what they are used for and, at a high level, how they work.",
+    "scores": {
+      "technicalKnowledge": 4,
+      "problemSolving": 3,
+      "communication": 6,
+      "relevance": 7,
+      "professionalism": 7
+    },
+    "totalScore": 5,
+    "followUpQuestion": "Can you give me an example of a situation where you might choose one data structure over another, and why?"
+  },
+  {
+    "analysis": "The answer is somewhat vague and demonstrates a limited understanding of when linked lists are preferred. The candidate mentions searching and adding elements, but doesn't explain why a linked list would be preferable in these cases, especially considering that searching in a linked list is generally less efficient than in an array (assuming the array is sorted and you can use binary search). The point about adding elements in sequence is also unclear, as arrays can easily accommodate sequential additions with methods like `push` or similar, and linked lists don't inherently offer a significant advantage here unless insertion at a specific point in the list is a frequent operation.",
+    "recommendation": "To improve, focus on specific use cases where linked lists excel (e.g., frequent insertions/deletions in the middle of the list) and contrast these with scenarios where arrays or other data structures are more suitable.",
+    "scores": {
+      "technicalKnowledge": 4,
+      "problemSolving": 3,
+      "communication": 5,
+      "relevance": 7,
+      "professionalism": 6
+    },
+    "totalScore": 5,
+    "followUpQuestion": "Could you describe a scenario where inserting or deleting elements in the middle of a collection is a common operation, and why a linked list might be a good choice in that case?"
+  },
+  {
+    "analysis": "The candidate's answer is very brief and lacks detail. They correctly identify that time complexity is a factor but do not elaborate further on why a linked list would be a suitable choice in the scenario described. The response needs more depth and justification.",
+    "recommendation": "Encourage the candidate to elaborate on the time complexity differences between arrays and linked lists when inserting or deleting elements in the middle of the collection. Ask them to explain the mechanics of insertion and deletion in a linked list and how this leads to better performance in the specified scenario.",
+    "scores": {
+      "technicalKnowledge": 2,
+      "problemSolving": 1,
+      "communication": 4,
+      "relevance": 7,
+      "professionalism": 6
+    },
+    "totalScore": 3,
+    "followUpQuestion": "Can you elaborate on the time complexity differences between arrays and linked lists when inserting or deleting an element from the middle of the data structure? Why is a linked list more efficient in this case?"
+  },
+  {
+    "analysis": "The candidate stated that they don't know the answer. This indicates a lack of fundamental knowledge regarding data structures and their performance characteristics, which is crucial for a web developer. The candidate did not attempt to reason or explain any related concepts.",
+    "recommendation": "The candidate should review basic data structure concepts, particularly arrays and linked lists, and their respective time complexities for common operations. Focusing on understanding the underlying reasons for the performance differences will be beneficial.",
+    "scores": {
+      "technicalKnowledge": 0,
+      "problemSolving": 0,
+      "communication": 10,
+      "relevance": 10,
+      "professionalism": 10
+    },
+    "totalScore": 4,
+    "followUpQuestion": "Can you explain in general terms how inserting an element into a data structure affects its organization and performance?"
+  },
+  {
+    "analysis": "The candidate provided a one-word answer, indicating a lack of knowledge or unwillingness to answer the question. This is not a desirable response in a professional interview setting.",
+    "recommendation": "Encourage the candidate to elaborate on their understanding of data structures and their performance characteristics, even if it's basic.",
+    "scores": {
+      "technicalKnowledge": 0,
+      "problemSolving": 0,
+      "communication": 0,
+      "relevance": 0,
+      "professionalism": 0
+    },
+    "totalScore": 0,
+    "followUpQuestion": "Okay. Can you tell me about any data structures you are familiar with?"
+  },
+  {
+    "analysis": "The candidate's response is nonsensical and does not address the question at all. It appears to be a misinterpretation or placeholder response. They didn't demonstrate any knowledge of data structures. The opening 'Hello Erase' is completely unrelated to the question.",
+    "recommendation": "It is important for the candidate to answer the question directly. Review common data structures like arrays, linked lists, trees, and hash tables. For each, understand its properties, advantages, disadvantages, and common use cases.",
+    "scores": {
+      "technicalKnowledge": 0,
+      "problemSolving": 0,
+      "communication": 0,
+      "relevance": 0,
+      "professionalism": 0
+    },
+    "totalScore": 0,
+    "followUpQuestion": "Let's try a different question. Can you describe what a hash table is and what it's typically used for?"
   }
 ]

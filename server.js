@@ -23,8 +23,10 @@ const port = process.env.PORT || 8080;
 const codingTest = require('./routes/codingTest')
 const hrRound = require('./routes/hrRound')
 const technical = require('./routes/Technical')
-
-const admin = require('./firebase.js'); 
+const mockTest = require('./routes/mockInterview.js')
+const progress = require('./routes/progress.js')
+const admin = require('./firebase.js');
+ 
 const db = admin.firestore();
 
 
@@ -52,10 +54,15 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 
 app.use('/coding-test', codingTest);
+app.use('/reports', require('./routes/reports'));
+
+app.use('/progress', progress)
 
 app.use('/hr-round', hrRound);
 
 app.use('/technical-round', technical);
+
+app.use('/api', mockTest);
 
 app.get('/', (req, res) => {
     res.render('index');
@@ -171,9 +178,9 @@ app.get('/mock-interviews', ensureAuthenticated, (req, res) => {
 });
 
 
-app.get('/mocktest', ensureAuthenticated, (req,res)=>{
-    res.redirect("https://mocktest-three.vercel.app/")
-});
+// app.get('/mocktest', ensureAuthenticated, (req,res)=>{
+//     res.redirect("mockInterview")
+// });
 
 app.get('/careerguidance', ensureAuthenticated, (req, res) => {
     res.render('careerGuidance');

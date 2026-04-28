@@ -136,6 +136,72 @@ exports.analyzeText = async (req, res) => {
 
         await fileHandler.saveToJsonFile(analyzeResult);
         
+        if (interviewComplete) {
+
+            const userUid = req.user?.uid || "anonymous";  // Based on your auth middleware
+            const interviewType = "technical";
+            const totalScore = skillScores.reduce((a, b) => a + b, 0);
+            const avgScore = totalScore / newTotalQuestions;
+        
+            // Fetch all stored answers for this interview
+            const answers = await fileHandler.getAllSavedJson(); // You already saved each answer in saveToJsonFile
+        
+            // Build HTML Report
+            let fullReport = `
+                <h2 style="color:#0057ff;">Technical Interview Report</h2>
+                <p><strong>User ID:</strong> ${userUid}</p>
+                <p><strong>Skills Evaluated:</strong> ${extractedSkills.join(", ")}</p>
+                <p><strong>Total Score:</strong> ${totalScore}</p>
+                <p><strong>Average Score:</strong> ${avgScore.toFixed(2)}</p>
+                <p><strong>Total Questions:</strong> ${newTotalQuestions}</p>
+        
+                <hr style="margin:20px 0;">
+                <h3>Skill-wise Summary</h3>
+            `;
+        
+            extractedSkills.forEach((skill, index) => {
+                fullReport += `
+                    <div style="padding:10px; border:1px solid #ddd; border-radius:8px; margin-bottom:10px;">
+                        <p><strong>${skill} Score:</strong> ${skillScores[index]}</p>
+                    </div>
+                `;
+            });
+        
+            fullReport += `<hr style="margin:20px 0;"><h3>Detailed Question Analysis</h3>`;
+        
+            answers.forEach((a, i) => {
+                fullReport += `
+                    <div style="padding:12px; border:1px solid #ddd; border-radius:8px; margin-bottom:15px;">
+                        <p><strong>Q${i + 1}:</strong> ${a.question}</p>
+                        <p><strong>Answer:</strong> ${a.answer}</p>
+                        <p><strong>Analysis:</strong> ${a.analysis}</p>
+                        <p><strong>Recommendation:</strong> ${a.recommendation}</p>
+                        <p><strong>Score:</strong> <span style="color:green; font-weight:bold;">${a.totalScore}/5</span></p>
+                    </div>
+                `;
+            });
+        
+            // Save to Firestore
+            const admin = require("../config/firebaseAdmin");
+            await admin.firestore().collection("interviewReports").add({
+                userUid,
+                createdAt: new Date(),
+                totalScore,
+                avgScore,
+                extractedSkills,
+                skillScores,
+                fullReport       // Store entire HTML report here
+            });
+        
+            console.log("Technical Interview Report Saved to Firestore!");
+        
+            return res.json({
+                message: "Interview completed and report saved.",
+                fullReport,
+                interviewComplete: true
+            });
+        }
+
         // Return updated state with response
         res.json({
             analysis: {

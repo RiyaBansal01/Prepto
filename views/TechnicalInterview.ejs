@@ -1,182 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Speech to Text - Technical Interview</title>
+    <title>Prepto | Technical Interview</title>
+
+    <!-- Poppins Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Crypto -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-    <!-- Link to a CSS file here that contains the same code as on the CSS tab above -->    
-    <script src="https://cdn.autoproctor.co/ap-entry.js"></script>
+
     <style>
+        /* Prepto Color Theme */
+        :root {
+            --primary-color: #3b141c;
+            --secondary-color: #f3961c;
+            --dark-color: #252525;
+            --white: #fff;
+            --light: #f5f5f5;
+        }
+
         body {
-            background-color: #f3f4f6;
-            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            font-family: "Poppins", sans-serif;
+            padding-top: 100px;
         }
 
-        /* Main Content Container */
-        .main-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        .header {
+        /* Page Header */
+        .prepto-header {
+            background: var(--primary-color);
+            color: var(--white);
             text-align: center;
-            margin-bottom: 2rem;
+            padding: 25px 0;
+            margin-bottom: 30px;
+            border-bottom: 5px solid var(--secondary-color);
         }
 
-        .video-container {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 8px;
-            overflow: hidden;
-            background-color: #000;
-        }
-
-        .video-container video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .transcription-box {
-            border: 1px solid #e5e7eb;
-            background-color: #f9fafb;
-            padding: 20px;
-            min-height: 150px;
-            max-height: 350px;
-            overflow-y: auto;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .transcription-box pre {
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
-
-        .button {
-            transition: background-color 0.2s ease;
-        }
-
-        .button:hover {
-            background-color: #4CAF50;
-        }
-
-        .webcam-overlay {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            color: white;
-            font-size: 16px;
-            background-color: rgba(0, 0, 0, 0.5);
-            padding: 5px;
-            border-radius: 5px;
-        }
-
-        .card {
-            background-color: #fff;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .card h2 {
-            font-size: 1.5rem;
-            color: #333;
-        }
-
-        .card p {
-            font-size: 1rem;
-            color: #555;
-        }
-
-        .results-title {
-            font-size: 1.5rem;
+        .prepto-header h1 {
+            font-size: 32px;
             font-weight: 600;
-            color: #333;
+        }
+
+        .prepto-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* Question Display */
+        #questionDisplay {
+            background: var(--white);
+            padding: 18px;
+            border-left: 6px solid var(--secondary-color);
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--dark-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        /* Start Button */
+        #startStopButton {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            font-size: 18px;
+            padding: 10px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        #startStopButton:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* Transcription Box */
+        .transcription-box {
+            background: var(--white);
+            padding: 18px;
+            min-height: 120px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            font-size: 16px;
+        }
+
+        /* Results Section */
+        .results-section {
+            margin-top: 30px;
         }
 
         .result-item {
-            padding: 1rem;
-            background-color: #f9fafb;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            background: var(--white);
+            border-left: 6px solid var(--primary-color);
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
 
         .result-item h3 {
-            font-size: 1.2rem;
+            color: var(--primary-color);
             font-weight: 600;
-            color: #333;
         }
 
-        .result-item p {
-            margin-top: 0.5rem;
-            color: #555;
+        .results-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 20px;
         }
 
-        .start-btn:disabled {
-            background-color: #ccc;
-            cursor: not-allowed;
+        /* Timer */
+        #timerDisplay {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 10px;
+            font-size: 20px;
+            border-radius: 8px;
+            width: fit-content;
+            margin: 15px auto;
+            font-weight: 600;
         }
 
-        /* Improve the layout of the results section */
-        .results-section {
-            margin-top: 3rem;
-            margin-bottom: 2rem;
-        }
     </style>
 </head>
 
 <body>
 
-    <!-- Main Container -->
+    <!-- Page Header -->
+    <div class="prepto-header">
+        <h1>Technical Interview – Round 1</h1>
+        <p>Speak clearly and stay focused. Good luck!</p>
+    </div>
+
     <div class="main-container">
-        <!-- Header -->
-        <div class="header">
-            <h1 class="text-3xl font-semibold text-gray-800">Technical Interview Round 1 </h1>
-            <p class="text-lg text-gray-600 mt-2">Please speak your answers clearly. We'll guide you through the questions.</p>
-        </div>
 
         <!-- Question Display -->
+        <div class="mb-6">
+            <h2 id="questionDisplay">Question: <%= question %></h2>
+        </div>
+
+        <!-- Timer -->
+        <div id="timerDisplay"></div>
+        <video id="webcam" autoplay playsinline muted style="display:none;"></video>
+
+
+        <!-- Start Button -->
         <div class="text-center mb-6">
-            <h2 class="text-2xl font-semibold text-gray-900" id="questionDisplay">Question: <%= question %></h2>
+            <button id="startStopButton">Start Recording</button>
         </div>
 
-        <!-- Webcam and Button -->
-        <div class="flex justify-center items-center mb-6 relative">
-            <div class="video-container rounded-lg shadow-lg">
-                <!-- Webcam Video -->
-                <video id="webcam" width="320" height="240" autoplay muted class="rounded-lg"></video>
-
-                <!-- Webcam Overlay (Example: Display status or additional info) -->
-                <div class="webcam-overlay" id="webcam-status">Webcam Active</div>
-            </div>
-        </div>
-
-        <!-- Start/Stop Button -->
-        <div class="flex justify-center mb-6">
-            <button id="startStopButton"
-                class="start-btn bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-200">
-                Start Recording
-            </button>
-        </div>
-
-        <!-- Transcription Box -->
+        <!-- Transcription -->
         <div class="card">
-            <h2 class="text-xl font-semibold text-gray-900">Your Transcription</h2>
+            <h2 class="text-xl font-semibold text-gray-900 mb-3">Your Transcription</h2>
             <div id="transcription" class="transcription-box"></div>
         </div>
 
-        <!-- Interview Results -->
+        <!-- Results -->
         <div id="interviewResults" class="results-section"></div>
 
     </div>
@@ -210,20 +204,21 @@
         };
 
         async function getMedia() {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({
-                    audio: true
-                });
-                videoElement.srcObject = stream;
-                console.log('Webcam stream active');
-            } catch (err) {
-                console.error('Error accessing media devices:', err);
-                alert('Unable to access webcam and microphone. Please ensure permissions are granted.');
-                startStopButton.disabled = true;
-                webcamStatus.textContent = 'Webcam and Audio Not Accessible';
-                webcamStatus.classList.add('bg-red-500');
-            }
-        }
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const videoElement = document.getElementById('webcam');
+        videoElement.srcObject = stream;
+
+        // Update UI to show microphone is ready
+        console.log('Microphone access granted');
+        startStopButton.disabled = false;
+    } catch (err) {
+        console.error('Error accessing microphone:', err);
+        alert('Unable to access microphone. Please ensure permissions are granted.');
+        startStopButton.disabled = true;
+    }
+}
+
 
         function startRecognition() {
             if ('webkitSpeechRecognition' in window) {
